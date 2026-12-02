@@ -33,6 +33,19 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
+    }
+    flavorDimensions += "env"
+    productFlavors {
+        create("dev") {
+            dimension = "env"
+            applicationIdSuffix = ".dev"
+            buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8000/\"")
+        }
+        create("uat") {
+            dimension = "env"
+            buildConfigField("String", "BASE_URL", "\"https://dummyjson.com/\"")
+        }
     }
 }
 
