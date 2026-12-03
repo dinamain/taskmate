@@ -12,3 +12,20 @@ sealed interface TaskFilter {
         val category: Category
     ) : TaskFilter
 }
+fun List<Task>.applyFilter(filter: TaskFilter): List<Task> {
+    return when (filter) {
+        TaskFilter.All -> this
+
+        TaskFilter.Completed -> {
+            this.filter { it.isCompleted }
+        }
+
+        TaskFilter.Pending -> {
+            this.filter { !it.isCompleted }
+        }
+
+        is TaskFilter.ByCategory -> {
+            this.filter { it.category == filter.category }
+        }
+    }
+}
