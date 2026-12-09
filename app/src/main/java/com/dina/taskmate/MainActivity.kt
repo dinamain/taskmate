@@ -7,14 +7,18 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
+import com.dina.taskmate.ui.theme.TaskMateTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         setContent {
-            Column(Modifier.safeDrawingPadding()) {
-                Text("Flavor: ${BuildConfig.FLAVOR}")
-                Text("Base URL: ${BuildConfig.BASE_URL}")
+            TaskMateTheme {
+                Column(Modifier.safeDrawingPadding()) {
+                    Text("Flavor: ${BuildConfig.FLAVOR}")
+                    Text("Base URL: ${BuildConfig.BASE_URL}")
+                }
             }
         }
     }
